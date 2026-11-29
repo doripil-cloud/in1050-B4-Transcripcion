@@ -1,161 +1,108 @@
-# Transcriptor y Resumidor Inteligente de Audio
+# Proyecto integrador: Transcripción de audio con Whisper Small
 
-**Proyecto integrador · Herramientas de IA**  
-**Grupo:** B1 · **Equipo:** 4
+**Materia:** IN1050 · Herramientas de Procesamiento para IA  
+**Institución:** Ibero León  
+**Periodo:** Otoño 2026  
+**Equipo:** B4
 
-## Problemática
+## 1. Descripción del proyecto
 
-Los estudiantes que graban clases extensas suelen invertir mucho tiempo en volver a escuchar las grabaciones para localizar información importante. Esto dificulta el repaso rápido de los contenidos y el estudio previo a exámenes.
+Este proyecto consiste en desarrollar una aplicación capaz de convertir archivos de audio en texto utilizando **Whisper Small**, un modelo de inteligencia artificial desarrollado por OpenAI para el reconocimiento automático del habla.
 
-Nuestro proyecto busca resolver esta situación mediante inteligencia artificial. La aplicación permite subir un archivo de audio, generar automáticamente una transcripción completa y posteriormente crear un resumen de los puntos más importantes, reduciendo significativamente el tiempo necesario para revisar una grabación.
+La aplicación permite subir un archivo de audio y obtener su transcripción de manera automática, facilitando la conversión de información hablada a texto.
 
-Para conocer más sobre el problema, consulta nuestra [investigación completa](docs/investigacion.md).
+## 2. Objetivo
 
----
+Desarrollar una herramienta sencilla que permita transformar audio en texto mediante un modelo de reconocimiento de voz, con el propósito de explorar cómo funcionan los modelos de inteligencia artificial aplicados al procesamiento del lenguaje natural.
 
-## Integrantes
+## 3. Modelo utilizado
 
-| Nombre | Función en el equipo |
-|----------|----------|
-| Fernanda Narahi Rayas Flores | Desarrollo del modelo de transcripción |
-| Paulina Alejandra Ramírez Olmos | Desarrollo colaborativo del procesamiento de audio |
-| Luciano Nery Reynoso Orozco | Integración de modelos y despliegue |
-| Jorge Andrés Ruiz López | Desarrollo y publicación de la aplicación |
+**Whisper Small**
 
----
+Whisper es un modelo de reconocimiento automático del habla que puede procesar audio y generar una transcripción escrita.
 
-# 1. Caso de uso
+Se eligió la versión Small para trabajar con un modelo que permita realizar transcripciones sin utilizar una versión de mayor tamaño.
 
-La aplicación está dirigida principalmente a estudiantes que graban clases largas o con gran cantidad de contenido teórico y posteriormente necesitan consultar la información de forma rápida.
+- **Modelo:** `openai/whisper-small`
+- **Tipo de tarea:** Reconocimiento automático del habla (Automatic Speech Recognition).
+- **Biblioteca:** Transformers.
+- **Interfaz:** Gradio.
+- **Plataforma de publicación:** Hugging Face Spaces.
 
-### Entrada
+## 4. ¿Cómo funciona?
 
-- Archivo de audio (MP3, WAV o M4A).
+1. El usuario carga un archivo de audio.
+2. La aplicación recibe el archivo.
+3. Whisper Small procesa el audio y reconoce las palabras.
+4. El modelo genera el texto correspondiente.
+5. La aplicación muestra la transcripción al usuario.
 
-### Salida
-
-- Transcripción completa del audio.
-- Resumen automático de los puntos más importantes.
-
-## Cómo funciona
+## 5. Diagrama de funcionamiento
 
 ```mermaid
 flowchart TD
-    A[Archivo de audio] --> B[Whisper Small]
-    B --> C[Transcripción completa]
-    C --> D[BART Summarizer]
-    D --> E[Resumen automático]
+    A(["Archivo de audio"]) --> B["Carga del archivo"]
+    B --> C["Whisper Small"]
+    C --> D["Procesamiento y reconocimiento del habla"]
+    D --> E["Conversión de voz a texto"]
+    E --> F(["Transcripción final"])
 ```
 
----
+## 6. Tecnologías utilizadas
 
-# 2. Modelo abierto elegido
+| Tecnología | Función |
+|---|---|
+| Python | Lenguaje de programación |
+| Whisper Small | Reconocimiento de voz |
+| Transformers | Carga y ejecución del modelo |
+| Gradio | Interfaz de usuario |
+| Hugging Face Spaces | Publicación de la aplicación |
+| ZeroGPU | Acceso a recursos de GPU para procesar audio |
 
-## Modelo 1: Whisper Small
+## 7. Aplicación
 
-| Dato | Respuesta |
-|--------|----------|
-| Identificador | openai/whisper-small |
-| Tarea (pipeline tag) | automatic-speech-recognition |
-| Número de parámetros | 244 M |
-| Licencia | Apache 2.0 |
-| Función | Conversión de voz a texto |
+La aplicación permite cargar un archivo de audio y obtener su contenido en texto.
 
-## Modelo 2: BART Summarizer
+**Enlace a la aplicación:** [Agregar aquí el enlace público de Hugging Face]
 
-| Dato | Respuesta |
-|--------|----------|
-| Identificador | MHkhan50/newssum-bart-base-bbc |
-| Tarea (pipeline tag) | summarization |
-| Arquitectura | BART |
-| Función | Generación automática de resúmenes |
+## 8. Estructura del repositorio
 
----
+```text
+in1050-B4-Transcripcion/
+│
+├── app/
+│   ├── app.py
+│   └── requirements.txt
+│
+├── docs/
+│   └── Documentación e investigación
+│
+├── equipo/
+│   └── Información de los integrantes
+│
+└── README.md
+```
 
-# 3. Viabilidad de hardware
+## 9. Consideraciones y riesgos
 
-## Whisper Small
+Aunque la herramienta facilita la conversión de audio a texto, las transcripciones pueden contener errores, especialmente cuando existen ruidos de fondo, varias personas hablando o pronunciaciones poco claras.
 
-Memoria aproximada necesaria:
+También es importante considerar la privacidad de los audios, ya que pueden contener información personal o conversaciones que requieren autorización para ser procesadas.
 
-244,000,000 × 2 bytes ≈ 0.488 GB
+## 10. Integrantes y colaboración
 
-### Infraestructura utilizada
+En esta sección se describen las actividades y aportaciones de cada integrante durante el desarrollo del proyecto.
 
-- Google Colab
-- GPU Tesla T4 (~15 GB VRAM)
+## 11. Próximos pasos
 
-La memoria requerida por el modelo es considerablemente menor que la memoria disponible en la GPU utilizada.
+- Realizar pruebas con diferentes archivos de audio.
+- Revisar la precisión de las transcripciones.
+- Documentar los resultados obtenidos.
+- Identificar posibles mejoras para la aplicación.
 
----
+## 12. Referencias
 
-# 4. Riesgo ético
-
-### Riesgos identificados
-
-- Las grabaciones pueden contener información personal o conversaciones privadas.
-- Los resúmenes automáticos pueden omitir información relevante.
-- El modelo puede cometer errores de transcripción.
-
-### Medidas de mitigación
-
-- Solicitar autorización para procesar grabaciones.
-- No almacenar los audios enviados por los usuarios.
-- Utilizar la transcripción completa como referencia principal.
-- Emplear el resumen únicamente como apoyo al estudio.
-
----
-
-# 5. Implementación
-
-La aplicación utiliza dos modelos de inteligencia artificial ejecutados de manera secuencial.
-
-### Paso 1
-
-Whisper Small convierte el audio en texto.
-
-### Paso 2
-
-El texto generado es enviado al modelo BART.
-
-### Paso 3
-
-BART genera un resumen automático conservando los puntos clave de la transcripción.
-
-### Resultado
-
-La aplicación devuelve:
-
-1. La transcripción completa.
-2. Un resumen de los contenidos principales.
-
----
-
-# 6. Cambios realizados desde la Fase 1
-
-Inicialmente el proyecto únicamente realizaba transcripción automática mediante Whisper Small.
-
-Durante el desarrollo final se incorporó un segundo modelo basado en BART para generar resúmenes automáticos a partir de las transcripciones obtenidas.
-
-Esta modificación amplió el alcance del proyecto, permitiendo no solamente convertir voz a texto sino también sintetizar la información más importante para facilitar el estudio.
-
----
-
-# 7. Próximos pasos
-
-- [ ] Mejorar la calidad del resumen.
-- [ ] Incorporar soporte multilingüe.
-- [ ] Permitir audios de mayor duración.
-- [ ] Evaluar distintos modelos de resumen.
-- [ ] Agregar exportación a PDF o Word.
-- [ ] Implementar almacenamiento temporal seguro.
-
----
-
-# 8. Referencias
-
-- https://huggingface.co/openai/whisper-small
-- https://github.com/openai/whisper
-- https://huggingface.co/MHkhan50/newssum-bart-base-bbc
-- https://arxiv.org/abs/2212.04356
-- https://arxiv.org/abs/1910.13461
+- [Whisper – OpenAI](https://openai.com/index/whisper/)
+- [Whisper Small – Hugging Face](https://huggingface.co/openai/whisper-small)
+- [Documentación de Transformers](https://huggingface.co/docs/transformers/index)
+- [Documentación de Gradio](https://www.gradio.app/docs)
