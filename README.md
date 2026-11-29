@@ -63,7 +63,7 @@ flowchart TD
 
 La aplicación permite cargar un archivo de audio y obtener su contenido en texto.
 
-**Enlace a la aplicación:** [Agregar aquí el enlace público de Hugging Face]
+**Enlace a la aplicación:** [https://huggingface.co/spaces/doripil/whisper-small-transcriptor]
 
 ## 8. Estructura del repositorio
 
